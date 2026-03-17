@@ -72,11 +72,12 @@ function App() {
         const tRect = topM.getBoundingClientRect()
         const bRect = botM.getBoundingClientRect()
         const sc = tRect.height / 500
-        // Align split-m center to the center of the spacer m-img
-        const tox = (tRect.left + tRect.width / 2) - cx
-        const toy = (tRect.top + tRect.height / 2) - cy
-        const box = (bRect.left + bRect.width / 2) - cx
-        const boy = (bRect.top + bRect.height / 2) - cy
+        const halfScaled = 250 * sc
+        // Anchor split-m bottom-left to match spacer's object-position: left bottom
+        const tox = (tRect.left + halfScaled) - cx
+        const toy = (tRect.bottom - halfScaled) - cy
+        const box = (bRect.left + halfScaled) - cx
+        const boy = (bRect.bottom - halfScaled) - cy
         setSplitTopTransform(`translate(calc(-50% + ${tox}px), calc(-50% + ${toy}px)) scale(${sc})`)
         setSplitBottomTransform(`translate(calc(-50% + ${box}px), calc(-50% + ${boy}px)) scale(${sc})`)
         reveal.classList.remove('measuring')
