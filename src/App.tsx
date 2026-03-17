@@ -54,13 +54,6 @@ function App() {
   const [cart, setCart] = useState<CartItem[]>([])
   const [cartOpen, setCartOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     window.history.replaceState({ page: 'home' }, '')
@@ -127,7 +120,7 @@ function App() {
   return (
     <div className="app">
       {/* ── Header ── */}
-      <header className={`header ${scrolled ? 'scrolled' : ''}`}>
+      <header className={`header ${menuOpen ? 'expanded' : ''}`}>
         <div className="brand" onClick={() => navigate('home')} role="button" tabIndex={0}>
           <img src="/images/mim2.png" alt="Method In Madness" className="brand-logo" />
         </div>
