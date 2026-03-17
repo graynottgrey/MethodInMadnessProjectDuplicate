@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import './App.css'
 
 /* ── Types ── */
@@ -50,6 +50,41 @@ function App() {
   const [cart, setCart] = useState<CartItem[]>([])
   const [cartOpen, setCartOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [splitTopTransform, setSplitTopTransform] = useState('')
+  const [splitBottomTransform, setSplitBottomTransform] = useState('')
+  const shopContainerRef = useRef<HTMLDivElement>(null)
+  const heroRevealRef = useRef<HTMLDivElement>(null)
+  const methodMRef = useRef<HTMLImageElement>(null)
+  const madnessMRef = useRef<HTMLImageElement>(null)
+
+  useEffect(() => {
+    const measure = () => {
+      const reveal = heroRevealRef.current
+      const container = shopContainerRef.current
+      const topM = methodMRef.current
+      const botM = madnessMRef.current
+      if (!reveal || !container || !topM || !botM) return
+      reveal.classList.add('measuring')
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const cRect = container.getBoundingClientRect()
+        const cx = cRect.left + cRect.width / 2
+        const cy = cRect.top + cRect.height / 2
+        const tRect = topM.getBoundingClientRect()
+        const bRect = botM.getBoundingClientRect()
+        const sc = tRect.height / 500
+        const tox = (tRect.left + tRect.width / 2) - cx
+        const toy = (tRect.top + tRect.height / 2) - cy
+        const box = (bRect.left + bRect.width / 2) - cx
+        const boy = (bRect.top + bRect.height / 2) - cy
+        setSplitTopTransform(`translate(calc(-50% + ${tox}px), calc(-50% + ${toy}px)) scale(${sc})`)
+        setSplitBottomTransform(`translate(calc(-50% + ${box}px), calc(-50% + ${boy}px)) scale(${sc})`)
+        reveal.classList.remove('measuring')
+      }))
+    }
+    const timer = setTimeout(measure, 300)
+    window.addEventListener('resize', measure)
+    return () => { clearTimeout(timer); window.removeEventListener('resize', measure) }
+  }, [])
 
   useEffect(() => {
     window.history.replaceState({ page: 'home' }, '')
@@ -163,22 +198,31 @@ function App() {
           />
           <div className="hero-overlay" />
           <div
+            ref={shopContainerRef}
             className="shop-container"
             onMouseEnter={() => setShopHovered(true)}
             onMouseLeave={() => setShopHovered(false)}
             onClick={() => shopHovered ? navigate('shop') : setShopHovered(true)}
           >
-            <div className={`hero-title-reveal ${shopHovered ? 'open' : ''}`}>
-              {/* Two M copies that split from the logo and slide diagonally into the words */}
-              <img src="/images/mim2.png" alt="" className="split-m split-m-top" />
-              <img src="/images/mim2.png" alt="" className="split-m split-m-bottom" />
+            <div ref={heroRevealRef} className={`hero-title-reveal ${shopHovered ? 'open' : ''}`}>
+              {/* Two M copies that split from the logo — positioned via JS measurement */}
+              <img
+                src="/images/mim2.png" alt=""
+                className={`split-m split-m-top ${shopHovered ? 'open' : ''}`}
+                style={shopHovered && splitTopTransform ? { transform: splitTopTransform } : undefined}
+              />
+              <img
+                src="/images/mim2.png" alt=""
+                className={`split-m split-m-bottom ${shopHovered ? 'open' : ''}`}
+                style={shopHovered && splitBottomTransform ? { transform: splitBottomTransform } : undefined}
+              />
               <div className="htr-word htr-method">
-                <img src="/images/mim2.png" alt="" className="htr-m-img" />
+                <img ref={methodMRef} src="/images/mim2.png" alt="" className="htr-m-img" />
                 <span className="htr-suffix-clip"><span className="htr-suffix">ethod</span></span>
               </div>
               <div className="htr-word htr-in">In</div>
               <div className="htr-word htr-madness">
-                <img src="/images/mim2.png" alt="" className="htr-m-img" />
+                <img ref={madnessMRef} src="/images/mim2.png" alt="" className="htr-m-img" />
                 <span className="htr-suffix-clip"><span className="htr-suffix">adness</span></span>
               </div>
             </div>

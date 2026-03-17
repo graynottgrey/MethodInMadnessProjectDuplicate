@@ -224,18 +224,16 @@
   z-index: 5;
 }
 
-.hero-title-reveal.open .split-m {
+.split-m.open {
   opacity: 1;
+  /* final transform is set via JS inline style for pixel-perfect alignment */
 }
 
-/* Slides diagonally up-left → lands on Method M, scales to word M size */
-.hero-title-reveal.open .split-m-top {
-  transform: translate(calc(-50% - 4.5rem), calc(-50% - 4.5rem)) scale(0.16);
-}
-
-/* Slides diagonally down-left → lands on Madness M, scales to word M size */
-.hero-title-reveal.open .split-m-bottom {
-  transform: translate(calc(-50% - 5.5rem), calc(-50% + 4.5rem)) scale(0.16);
+/* Force words to final state so JS can measure exact M positions */
+.hero-title-reveal.measuring .htr-word {
+  transition: none !important;
+  transform: translateY(0) scale(1) !important;
+  opacity: 1 !important;
 }
 
 /* Invisible in-flow spacer — split-m images visually sit on top */
