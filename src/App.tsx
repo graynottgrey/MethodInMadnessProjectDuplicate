@@ -172,13 +172,17 @@ function App() {
               <img src="/images/mim2.png" alt="" className="split-m split-m-top" />
               <img src="/images/mim2.png" alt="" className="split-m split-m-bottom" />
               <div className="htr-word htr-method">
-                <span className="htr-m">M</span>
-                <span className="htr-clip"><span className="htr-suffix">ethod</span></span>
+                <div className="htr-word-inner">
+                  <span className="htr-m">M</span>
+                  <span className="htr-suffix">ethod</span>
+                </div>
               </div>
               <div className="htr-word htr-in">In</div>
               <div className="htr-word htr-madness">
-                <span className="htr-m">M</span>
-                <span className="htr-clip"><span className="htr-suffix">adness</span></span>
+                <div className="htr-word-inner">
+                  <span className="htr-m">M</span>
+                  <span className="htr-suffix">adness</span>
+                </div>
               </div>
             </div>
             <button className="shop-btn" onClick={(e) => { e.stopPropagation(); navigate('shop') }}>
