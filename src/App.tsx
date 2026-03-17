@@ -169,13 +169,16 @@ function App() {
             onClick={() => shopHovered ? navigate('shop') : setShopHovered(true)}
           >
             <div className={`hero-title-reveal ${shopHovered ? 'open' : ''}`}>
+              {/* Two M copies that split from the logo and slide diagonally into the words */}
+              <img src="/images/mim2.png" alt="" className="split-m split-m-top" />
+              <img src="/images/mim2.png" alt="" className="split-m split-m-bottom" />
               <div className="htr-word htr-method">
-                <img src="/images/mim2.png" alt="" className="htr-m-img htr-m-method" />
+                <img src="/images/mim2.png" alt="" className="htr-m-img" />
                 <span className="htr-suffix-clip"><span className="htr-suffix">ethod</span></span>
               </div>
               <div className="htr-word htr-in">In</div>
               <div className="htr-word htr-madness">
-                <img src="/images/mim2.png" alt="" className="htr-m-img htr-m-madness" />
+                <img src="/images/mim2.png" alt="" className="htr-m-img" />
                 <span className="htr-suffix-clip"><span className="htr-suffix">adness</span></span>
               </div>
             </div>
