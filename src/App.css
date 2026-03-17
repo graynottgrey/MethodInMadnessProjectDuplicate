@@ -26,7 +26,7 @@
 }
 
 .brand-logo {
-  height: 61px;
+  height: 183px;
   filter: invert(1);
   opacity: 0.9;
   transition: opacity 0.3s ease;
@@ -840,7 +840,7 @@
   }
 
   .brand-logo {
-    height: 48px;
+    height: 144px;
   }
 
   .product-grid {

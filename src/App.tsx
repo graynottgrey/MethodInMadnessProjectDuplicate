@@ -40,7 +40,7 @@ const products: Product[] = [
 
 const featuredIds = ['1', '2', '5', '7', '8']
 const featuredAngles = [-115, -52, 8, 68, 128]
-const featuredRadii = [180, 228, 195, 212, 184]
+const featuredRadii = [162, 252, 178, 244, 166]
 const featuredTilts = [-6, 4, -2, 8, -5]
 
 const filterCategories = ['All', 'Pants', 'Denim', 'Joggers', 'Shorts']
