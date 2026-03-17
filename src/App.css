@@ -190,9 +190,8 @@
 
 .shop-logo.logo-hidden {
   opacity: 0;
-  transform: scale(0.95);
-  /* fade only AFTER the two split-M's have arrived at the words */
-  transition: opacity 0.35s ease 0.75s, transform 0.35s ease 0.75s;
+  transform: scale(1.05);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 /* Hero Title Reveal */
