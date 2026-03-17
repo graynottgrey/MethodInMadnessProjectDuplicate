@@ -26,7 +26,7 @@
 }
 
 .brand-logo {
-  height: 36px;
+  height: 61px;
   filter: invert(1);
   opacity: 0.9;
   transition: opacity 0.3s ease;
@@ -207,11 +207,11 @@
 .tab-option.visible {
   opacity: 1;
   pointer-events: auto;
-  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-200px) rotate(calc(var(--angle) * -1));
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--radius, 200px) * -1)) rotate(calc(var(--angle) * -1)) rotate(var(--tilt, 0deg));
 }
 
 .tab-option:hover {
-  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-210px) rotate(calc(var(--angle) * -1)) scale(1.1);
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc((var(--radius, 200px) + 12px) * -1)) rotate(calc(var(--angle) * -1)) rotate(var(--tilt, 0deg)) scale(1.1);
 }
 
 .tab-product-img {
@@ -817,11 +817,11 @@
   }
 
   .tab-option.visible {
-    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-150px) rotate(calc(var(--angle) * -1));
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--radius, 200px) * -0.75)) rotate(calc(var(--angle) * -1)) rotate(var(--tilt, 0deg));
   }
 
   .tab-option:hover {
-    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-158px) rotate(calc(var(--angle) * -1)) scale(1.08);
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc((var(--radius, 200px) * 0.75 + 10px) * -1)) rotate(calc(var(--angle) * -1)) rotate(var(--tilt, 0deg)) scale(1.08);
   }
 
   .tab-product-img {
@@ -840,7 +840,7 @@
   }
 
   .brand-logo {
-    height: 28px;
+    height: 48px;
   }
 
   .product-grid {

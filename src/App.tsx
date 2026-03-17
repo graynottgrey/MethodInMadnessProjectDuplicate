@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 /* ── Types ── */
@@ -39,7 +39,9 @@ const products: Product[] = [
 ]
 
 const featuredIds = ['1', '2', '5', '7', '8']
-const featuredAngles = [-120, -60, 0, 60, 120]
+const featuredAngles = [-115, -52, 8, 68, 128]
+const featuredRadii = [180, 228, 195, 212, 184]
+const featuredTilts = [-6, 4, -2, 8, -5]
 
 const filterCategories = ['All', 'Pants', 'Denim', 'Joggers', 'Shorts']
 
@@ -53,6 +55,23 @@ function App() {
   const [cartOpen, setCartOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
+  useEffect(() => {
+    window.history.replaceState({ page: 'home' }, '')
+    const handlePopState = (e: PopStateEvent) => {
+      const state = e.state
+      if (!state?.page) { setPage('home'); window.scrollTo(0, 0); return }
+      setPage(state.page)
+      if (state.filter) setActiveFilter(state.filter)
+      if (state.page === 'product' && state.productId) {
+        const p = products.find(prod => prod.id === state.productId)
+        if (p) { setSelectedProduct(p); setSelectedSize('') }
+      }
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0)
   const cartTotal = cart.reduce((sum, item) => sum + item.product.price * item.qty, 0)
 
@@ -65,6 +84,7 @@ function App() {
     if (filter) setActiveFilter(filter)
     setMenuOpen(false)
     window.scrollTo(0, 0)
+    window.history.pushState({ page: p, filter: filter ?? activeFilter }, '')
   }
 
   function viewProduct(product: Product) {
@@ -72,6 +92,7 @@ function App() {
     setSelectedSize('')
     setPage('product')
     window.scrollTo(0, 0)
+    window.history.pushState({ page: 'product', productId: product.id }, '')
   }
 
   function addToCart() {
@@ -136,7 +157,7 @@ function App() {
             muted
             playsInline
             src="/images/A38DE232-1A05-4750-A74C-146338B38ADC.MP4"
-            onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 0.25 }}
+            onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 0.30 }}
             onTimeUpdate={(e) => {
               const v = e.currentTarget
               if (v.duration && v.currentTime >= v.duration - 2) {
@@ -160,6 +181,8 @@ function App() {
                   style={{
                     '--angle': `${featuredAngles[i]}deg`,
                     '--delay': `${i * 0.06}s`,
+                    '--radius': `${featuredRadii[i]}px`,
+                    '--tilt': `${featuredTilts[i]}deg`,
                   } as React.CSSProperties}
                   onClick={(e) => {
                     e.stopPropagation()
