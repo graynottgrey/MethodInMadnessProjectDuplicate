@@ -188,51 +188,72 @@
   transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.shop-container:hover .shop-logo {
-  opacity: 1;
-  transform: scale(0.45);
+.shop-logo.logo-hidden {
+  opacity: 0;
+  transform: scale(0.85);
 }
 
-/* Tab Options (product images) */
-.tab-option {
+/* Hero Title Reveal */
+.hero-title-reveal {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0px) rotate(calc(var(--angle) * -1));
-  opacity: 0;
-  pointer-events: none;
-  width: 100px;
+  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  cursor: pointer;
-  transition:
-    opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  transition-delay: var(--delay);
+  pointer-events: none;
+  z-index: 2;
 }
 
-.tab-option.visible {
+.htr-word {
+  display: flex;
+  align-items: baseline;
+  font-size: 2.8rem;
+  font-weight: 200;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: white;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* All three words start stacked at In's center position */
+.htr-method {
+  transform: translateY(4rem);
+  transition-delay: 0s;
+}
+
+.htr-in {
+  transition-delay: 0.07s;
+}
+
+.htr-madness {
+  transform: translateY(-4rem);
+  transition-delay: 0s;
+}
+
+.hero-title-reveal.open .htr-word {
   opacity: 1;
-  pointer-events: auto;
-  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--radius, 200px) * -1)) rotate(calc(var(--angle) * -1)) rotate(var(--tilt, 0deg));
+  transform: translateY(0);
 }
 
-.tab-option:hover {
-  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc((var(--radius, 200px) + 12px) * -1)) rotate(calc(var(--angle) * -1)) rotate(var(--tilt, 0deg)) scale(1.1);
+/* Suffix slides from behind the M */
+.htr-clip {
+  overflow: hidden;
+  display: inline-flex;
 }
 
-.tab-product-img {
-  width: 80px;
-  height: 100px;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
-  transition: filter 0.3s ease;
+.htr-suffix {
+  display: inline-block;
+  transform: translateX(-110%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;
 }
 
-.tab-option:hover .tab-product-img {
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.6));
+.hero-title-reveal.open .htr-suffix {
+  transform: translateX(0);
 }
 
 .tab-product-name {
@@ -843,26 +864,16 @@
     height: 300px;
   }
 
-  .tab-option {
-    width: 80px;
+  .htr-word {
+    font-size: 1.8rem;
   }
 
-  .tab-option.visible {
-    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--radius, 200px) * -0.75)) rotate(calc(var(--angle) * -1)) rotate(var(--tilt, 0deg));
+  .htr-method {
+    transform: translateY(3rem);
   }
 
-  .tab-option:hover {
-    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc((var(--radius, 200px) * 0.75 + 10px) * -1)) rotate(calc(var(--angle) * -1)) rotate(var(--tilt, 0deg)) scale(1.08);
-  }
-
-  .tab-product-img {
-    width: 60px;
-    height: 80px;
-  }
-
-  .tab-product-name {
-    font-size: 0.5rem;
-    max-width: 80px;
+  .htr-madness {
+    transform: translateY(-3rem);
   }
 
   .shop-logo {

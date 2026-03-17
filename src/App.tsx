@@ -38,10 +38,6 @@ const products: Product[] = [
   { id: '10', name: 'Pleated Wide Leg', price: 168, category: 'Pants', description: 'Double-pleated wide leg in Japanese cotton. Architectural silhouette.', sizes: ['S', 'M', 'L', 'XL'], color: '#1e1e1e', image: '/images/mim7.png', imgHeight: 'tall', nudge: 15, width: 74 },
 ]
 
-const featuredIds = ['1', '2', '3', '4', '5', '6', '7', '8']
-const featuredAngles = [-138, -88, -40, 8, 55, 105, 148, -168]
-const featuredRadii = [168, 252, 172, 248, 165, 245, 175, 258]
-const featuredTilts = [-7, 5, -3, 9, -6, 3, -9, 4]
 
 const filterCategories = ['All', 'Pants', 'Denim', 'Joggers', 'Shorts']
 
@@ -170,32 +166,21 @@ function App() {
             className="shop-container"
             onMouseEnter={() => setShopHovered(true)}
             onMouseLeave={() => setShopHovered(false)}
-            onClick={() => setShopHovered(prev => !prev)}
+            onClick={() => shopHovered ? navigate('shop') : setShopHovered(true)}
           >
-            {featuredIds.map((id, i) => {
-              const p = products.find(prod => prod.id === id)!
-              return (
-                <div
-                  key={id}
-                  className={`tab-option ${shopHovered ? 'visible' : ''}`}
-                  style={{
-                    '--angle': `${featuredAngles[i]}deg`,
-                    '--delay': `${i * 0.06}s`,
-                    '--radius': `${featuredRadii[i]}px`,
-                    '--tilt': `${featuredTilts[i]}deg`,
-                  } as React.CSSProperties}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    viewProduct(p)
-                  }}
-                >
-                  <img src={p.image} alt={p.name} className="tab-product-img" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; (e.target as HTMLImageElement).parentElement!.style.backgroundColor = p.color }} />
-                  <span className="tab-product-name">{p.name}</span>
-                </div>
-              )
-            })}
-            <button className="shop-btn" onClick={() => navigate('shop')}>
-              <img src="/images/mim2.png" alt="Shop" className="shop-logo" />
+            <div className={`hero-title-reveal ${shopHovered ? 'open' : ''}`}>
+              <div className="htr-word htr-method">
+                <span className="htr-m">M</span>
+                <span className="htr-clip"><span className="htr-suffix">ethod</span></span>
+              </div>
+              <div className="htr-word htr-in">In</div>
+              <div className="htr-word htr-madness">
+                <span className="htr-m">M</span>
+                <span className="htr-clip"><span className="htr-suffix">adness</span></span>
+              </div>
+            </div>
+            <button className="shop-btn" onClick={(e) => { e.stopPropagation(); navigate('shop') }}>
+              <img src="/images/mim2.png" alt="Shop" className={`shop-logo ${shopHovered ? 'logo-hidden' : ''}`} />
             </button>
           </div>
         </main>
