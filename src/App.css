@@ -210,14 +210,50 @@
 .htr-word {
   display: flex;
   align-items: baseline;
-  font-size: 2.8rem;
-  font-weight: 200;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
+  font-family: 'Pinyon Script', cursive;
+  font-size: 3.6rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
   color: white;
   white-space: nowrap;
   opacity: 0;
   transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Invisible spacer so layout reserves M width; flying M image overlays it */
+.htr-m {
+  opacity: 0;
+  display: inline-block;
+}
+
+/* Two M logo copies that split from center diagonally */
+.split-m {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  filter: invert(1);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hero-title-reveal.open .split-m {
+  opacity: 1;
+}
+
+/* Diagonal up-left → Method M position */
+.hero-title-reveal.open .split-m-top {
+  transform: translate(calc(-50% - 5rem), calc(-50% - 5.5rem));
+}
+
+/* Diagonal down-left → Madness M position */
+.hero-title-reveal.open .split-m-bottom {
+  transform: translate(calc(-50% - 5.5rem), calc(-50% + 5.5rem));
 }
 
 /* All three words start stacked at In's center position */

@@ -169,6 +169,8 @@ function App() {
             onClick={() => shopHovered ? navigate('shop') : setShopHovered(true)}
           >
             <div className={`hero-title-reveal ${shopHovered ? 'open' : ''}`}>
+              <img src="/images/mim2.png" alt="" className="split-m split-m-top" />
+              <img src="/images/mim2.png" alt="" className="split-m split-m-bottom" />
               <div className="htr-word htr-method">
                 <span className="htr-m">M</span>
                 <span className="htr-clip"><span className="htr-suffix">ethod</span></span>
