@@ -38,10 +38,10 @@ const products: Product[] = [
   { id: '10', name: 'Pleated Wide Leg', price: 168, category: 'Pants', description: 'Double-pleated wide leg in Japanese cotton. Architectural silhouette.', sizes: ['S', 'M', 'L', 'XL'], color: '#1e1e1e', image: '/images/mim7.png', imgHeight: 'tall', nudge: 15, width: 74 },
 ]
 
-const featuredIds = ['1', '2', '5', '7', '8']
-const featuredAngles = [-115, -52, 8, 68, 128]
-const featuredRadii = [162, 252, 178, 244, 166]
-const featuredTilts = [-6, 4, -2, 8, -5]
+const featuredIds = ['1', '2', '3', '4', '5', '6', '7', '8']
+const featuredAngles = [-138, -88, -40, 8, 55, 105, 148, -168]
+const featuredRadii = [168, 252, 172, 248, 165, 245, 175, 258]
+const featuredTilts = [-7, 5, -3, 9, -6, 3, -9, 4]
 
 const filterCategories = ['All', 'Pants', 'Denim', 'Joggers', 'Shorts']
 
