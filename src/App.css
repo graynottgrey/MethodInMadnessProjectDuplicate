@@ -220,48 +220,48 @@
   transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Invisible spacer — flying M image sits on top */
-.htr-m {
-  opacity: 0;
-  display: inline-block;
-}
-
-/* Clip container covers M area so suffix slides out from behind it */
-.htr-word-inner {
-  display: inline-flex;
-  align-items: baseline;
-  overflow: hidden;
-  padding: 0.5em 0.1em; /* room for calligraphy swashes */
-}
-
-/* Two M logo copies that split from center diagonally */
-.split-m {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 70px;
-  height: 70px;
+/* M logo image lives in word flow — starts offset at logo center, slides diagonally to word */
+.htr-m-img {
+  height: 3.8rem;
+  width: auto;
   object-fit: contain;
   filter: invert(1);
   opacity: 0;
-  transform: translate(-50%, -50%);
+  flex-shrink: 0;
+  vertical-align: middle;
   transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
-  pointer-events: none;
-  z-index: 5;
 }
 
-.hero-title-reveal.open .split-m {
+/* Method M: starts at center (logo position), slides diagonally up-left */
+.htr-m-method {
+  transform: translateX(5rem) translateY(4.5rem);
+}
+
+/* Madness M: starts at center (logo position), slides diagonally down-left */
+.htr-m-madness {
+  transform: translateX(6rem) translateY(-4.5rem);
+}
+
+.hero-title-reveal.open .htr-m-img {
   opacity: 1;
+  transform: translateX(0) translateY(0);
 }
 
-/* Diagonal up-left → Method M position */
-.hero-title-reveal.open .split-m-top {
-  transform: translate(calc(-50% - 5rem), calc(-50% - 5.5rem));
+/* Letters clip — slide out from behind the M */
+.htr-suffix-clip {
+  overflow: hidden;
+  display: inline-flex;
+  align-items: baseline;
 }
 
-/* Diagonal down-left → Madness M position */
-.hero-title-reveal.open .split-m-bottom {
-  transform: translate(calc(-50% - 5.5rem), calc(-50% + 5.5rem));
+.htr-suffix {
+  display: inline-block;
+  transform: translateX(-110%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.28s;
+}
+
+.hero-title-reveal.open .htr-suffix {
+  transform: translateX(0);
 }
 
 /* All three words start stacked at In's center position */
@@ -282,17 +282,6 @@
 .hero-title-reveal.open .htr-word {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* Suffix slides out from behind the M (starts past M width) */
-.htr-suffix {
-  display: inline-block;
-  transform: translateX(calc(-100% - 3em));
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
-}
-
-.hero-title-reveal.open .htr-suffix {
-  transform: translateX(0);
 }
 
 .tab-product-name {

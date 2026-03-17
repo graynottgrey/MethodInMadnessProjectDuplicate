@@ -169,20 +169,14 @@ function App() {
             onClick={() => shopHovered ? navigate('shop') : setShopHovered(true)}
           >
             <div className={`hero-title-reveal ${shopHovered ? 'open' : ''}`}>
-              <img src="/images/mim2.png" alt="" className="split-m split-m-top" />
-              <img src="/images/mim2.png" alt="" className="split-m split-m-bottom" />
               <div className="htr-word htr-method">
-                <div className="htr-word-inner">
-                  <span className="htr-m">M</span>
-                  <span className="htr-suffix">ethod</span>
-                </div>
+                <img src="/images/mim2.png" alt="" className="htr-m-img htr-m-method" />
+                <span className="htr-suffix-clip"><span className="htr-suffix">ethod</span></span>
               </div>
               <div className="htr-word htr-in">In</div>
               <div className="htr-word htr-madness">
-                <div className="htr-word-inner">
-                  <span className="htr-m">M</span>
-                  <span className="htr-suffix">adness</span>
-                </div>
+                <img src="/images/mim2.png" alt="" className="htr-m-img htr-m-madness" />
+                <span className="htr-suffix-clip"><span className="htr-suffix">adness</span></span>
               </div>
             </div>
             <button className="shop-btn" onClick={(e) => { e.stopPropagation(); navigate('shop') }}>
