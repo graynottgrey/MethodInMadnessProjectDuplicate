@@ -18,6 +18,11 @@
   z-index: 100;
   background: rgba(10, 10, 10, 0.85);
   backdrop-filter: blur(12px);
+  transition: padding 0.3s ease;
+}
+
+.header.scrolled {
+  padding: 0.5rem 3rem;
 }
 
 .brand {
@@ -29,7 +34,11 @@
   height: 183px;
   filter: invert(1);
   opacity: 0.9;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease, height 0.3s ease;
+}
+
+.header.scrolled .brand-logo {
+  height: 60px;
 }
 
 .brand:hover .brand-logo {
