@@ -191,8 +191,8 @@
 .shop-logo.logo-hidden {
   opacity: 0;
   transform: scale(0.95);
-  /* delay so logo fades AFTER the two M copies have already started moving */
-  transition: opacity 0.4s ease 0.25s, transform 0.4s ease 0.25s;
+  /* fade only AFTER the two split-M's have arrived at the words */
+  transition: opacity 0.35s ease 0.75s, transform 0.35s ease 0.75s;
 }
 
 /* Hero Title Reveal */
@@ -229,29 +229,29 @@
   opacity: 1;
 }
 
-/* Slides diagonally up-left → lands on Method M position */
+/* Slides diagonally up-left → lands on Method M, scales to word M size */
 .hero-title-reveal.open .split-m-top {
-  transform: translate(calc(-50% - 5rem), calc(-50% - 4.5rem)) scale(0.1);
+  transform: translate(calc(-50% - 4.5rem), calc(-50% - 4.5rem)) scale(0.16);
 }
 
-/* Slides diagonally down-left → lands on Madness M position */
+/* Slides diagonally down-left → lands on Madness M, scales to word M size */
 .hero-title-reveal.open .split-m-bottom {
-  transform: translate(calc(-50% - 6rem), calc(-50% + 4.5rem)) scale(0.1);
+  transform: translate(calc(-50% - 5.5rem), calc(-50% + 4.5rem)) scale(0.16);
 }
 
-/* Invisible in-flow spacer so word layout reserves the M's width */
+/* Invisible in-flow spacer — split-m images visually sit on top */
 .htr-m-img {
-  height: 3.2rem;
+  height: 5rem;
   width: auto;
   object-fit: contain;
   opacity: 0;
   flex-shrink: 0;
 }
 
-/* Word clips letters: overflow hidden so suffix is invisible until it enters word area */
+/* Words scale from tiny at center → full size at position */
 .htr-word {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end; /* M bottom lines up with word bottom */
   font-family: 'Clicker Script', cursive;
   font-size: 3.6rem;
   font-weight: 400;
@@ -259,45 +259,37 @@
   color: white;
   white-space: nowrap;
   opacity: 0;
-  overflow: hidden;
-  padding: 0.6em 0.2em;
-  transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.6s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .htr-suffix-clip {
   display: inline-flex;
-  align-items: baseline;
+  align-items: flex-end;
 }
 
-/* Starts far left (behind center M logo), slides into place */
 .htr-suffix {
   display: inline-block;
-  transform: translateX(-18rem);
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
 }
 
-.hero-title-reveal.open .htr-suffix {
-  transform: translateX(0);
-}
-
-/* All three words start stacked at In's center position */
+/* All three words start stacked at center, tiny — grow + spread into position */
 .htr-method {
-  transform: translateY(4rem);
+  transform: translateY(4rem) scale(0.12);
   transition-delay: 0s;
 }
 
 .htr-in {
-  transition-delay: 0.07s;
+  transform: scale(0.12);
+  transition-delay: 0.05s;
 }
 
 .htr-madness {
-  transform: translateY(-4rem);
+  transform: translateY(-4rem) scale(0.12);
   transition-delay: 0s;
 }
 
 .hero-title-reveal.open .htr-word {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 .tab-product-name {
@@ -913,11 +905,11 @@
   }
 
   .htr-method {
-    transform: translateY(3rem);
+    transform: translateY(3rem) scale(0.12);
   }
 
   .htr-madness {
-    transform: translateY(-3rem);
+    transform: translateY(-3rem) scale(0.12);
   }
 
   .shop-logo {
