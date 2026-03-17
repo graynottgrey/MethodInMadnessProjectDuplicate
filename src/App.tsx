@@ -72,13 +72,11 @@ function App() {
         const tRect = topM.getBoundingClientRect()
         const bRect = botM.getBoundingClientRect()
         const sc = tRect.height / 500
-        const halfH = 250 * sc
-        const halfW = 250 * sc * (tRect.width / tRect.height)
-        // Anchor by bottom-left so M base aligns with text baseline
-        const tox = (tRect.left + halfW) - cx
-        const toy = (tRect.bottom - halfH) - cy
-        const box = (bRect.left + halfW) - cx
-        const boy = (bRect.bottom - halfH) - cy
+        // Align split-m center to the center of the spacer m-img
+        const tox = (tRect.left + tRect.width / 2) - cx
+        const toy = (tRect.top + tRect.height / 2) - cy
+        const box = (bRect.left + bRect.width / 2) - cx
+        const boy = (bRect.top + bRect.height / 2) - cy
         setSplitTopTransform(`translate(calc(-50% + ${tox}px), calc(-50% + ${toy}px)) scale(${sc})`)
         setSplitBottomTransform(`translate(calc(-50% + ${box}px), calc(-50% + ${boy}px)) scale(${sc})`)
         reveal.classList.remove('measuring')
