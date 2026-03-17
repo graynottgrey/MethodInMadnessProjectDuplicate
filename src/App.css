@@ -236,12 +236,11 @@
   opacity: 1 !important;
 }
 
-/* Invisible in-flow spacer — controls the reserved width/height for the M */
+/* Invisible in-flow spacer */
 .htr-m-img {
-  height: 10rem;
-  width: 6.5rem; /* explicit width to match visible M glyph, no extra whitespace gap */
+  height: 7rem;
+  width: auto;
   object-fit: contain;
-  object-position: left bottom; /* M glyph anchored to bottom-left */
   opacity: 0;
   flex-shrink: 0;
 }
@@ -253,23 +252,20 @@
   font-family: 'Clicker Script', cursive;
   font-size: 3.6rem;
   font-weight: 400;
-  letter-spacing: 0;
   color: white;
   white-space: nowrap;
   opacity: 0;
-  gap: 0;
   transition: opacity 0.6s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .htr-suffix-clip {
   display: inline-flex;
   align-items: flex-end;
-  margin-left: -0.4rem; /* pull letters snug against the M */
 }
 
 .htr-suffix {
   display: inline-block;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
 }
 
 /* All three words start stacked at center, tiny — grow + spread into position */
