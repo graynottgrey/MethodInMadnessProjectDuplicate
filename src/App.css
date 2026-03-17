@@ -248,7 +248,7 @@
 /* Words scale from tiny at center → full size at position */
 .htr-word {
   display: flex;
-  align-items: flex-end; /* M bottom lines up with word bottom */
+  align-items: flex-end;
   font-family: 'Clicker Script', cursive;
   font-size: 3.6rem;
   font-weight: 400;
