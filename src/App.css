@@ -238,7 +238,7 @@
 
 /* Invisible in-flow spacer — split-m images visually sit on top */
 .htr-m-img {
-  height: 5rem;
+  height: 10rem;
   width: auto;
   object-fit: contain;
   opacity: 0;
