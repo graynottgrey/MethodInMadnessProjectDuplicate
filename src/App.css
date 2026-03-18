@@ -183,47 +183,58 @@
   overflow: hidden;
 }
 
-/* off-white / cream — brightness(0) ensures pure base, sepia adds warmth */
+/* Default: cream M visible against dark hero */
 .shard-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: brightness(0) invert(1) sepia(0.15);
+  filter: brightness(0) invert(1) sepia(0.12);
   display: block;
+  transition: filter 0.05s ease;
 }
 
-.glass-break.broken .shard {
-  animation: shardFly 2.2s linear calc(var(--i) * 55ms) forwards;
+/* On smash: white glass square materialises, M becomes dark ink on glass */
+.glass-break.smashed .shard {
+  background: rgba(255, 255, 255, 0.97);
+  animation: shardFly 2.4s linear calc(0.1s + var(--i) * 42ms) forwards;
 }
 
-/* Gravity model: g = 700px over full duration
-   accumulated drop at time t: 0.5 * 700 * t²
-   t=0.20 → 14px  | t=0.40 → 56px  | t=0.60 → 126px
-   t=0.75 → 197px | t=0.90 → 284px | t=1.00 → 350px */
+.glass-break.smashed .shard-img {
+  filter: brightness(0) sepia(0.05);
+}
+
+.glass-break.smashed {
+  cursor: default;
+}
+
+/* Gravity model: g ≈ 700px accumulated over animation duration
+   0.5 * 700 * t²  →  t=0.07→2px  t=0.20→14px  t=0.40→56px
+                       t=0.60→126px  t=0.80→224px  t=1.00→350px
+   7% = hammer recoil: shards compress toward center before exploding. */
 @keyframes shardFly {
   0%   {
     transform: translate(0px, 0px) rotate(0deg);
     opacity: 1;
   }
+  7%   {
+    transform: translate(calc(var(--dx) * -0.05), calc(var(--dy) * -0.05 + 2px)) rotate(calc(var(--dr) * -0.02));
+    opacity: 1;
+  }
   20%  {
-    transform: translate(calc(var(--dx) * 0.28), calc(var(--dy) * 0.28 + 14px))  rotate(calc(var(--dr) * 0.32));
+    transform: translate(calc(var(--dx) * 0.26), calc(var(--dy) * 0.26 + 14px))  rotate(calc(var(--dr) * 0.30));
     opacity: 1;
   }
   40%  {
-    transform: translate(calc(var(--dx) * 0.50), calc(var(--dy) * 0.50 + 56px))  rotate(calc(var(--dr) * 0.56));
+    transform: translate(calc(var(--dx) * 0.48), calc(var(--dy) * 0.48 + 56px))  rotate(calc(var(--dr) * 0.54));
     opacity: 1;
   }
   60%  {
-    transform: translate(calc(var(--dx) * 0.68), calc(var(--dy) * 0.68 + 126px)) rotate(calc(var(--dr) * 0.74));
-    opacity: 0.9;
+    transform: translate(calc(var(--dx) * 0.66), calc(var(--dy) * 0.66 + 126px)) rotate(calc(var(--dr) * 0.72));
+    opacity: 0.88;
   }
-  75%  {
-    transform: translate(calc(var(--dx) * 0.80), calc(var(--dy) * 0.80 + 197px)) rotate(calc(var(--dr) * 0.86));
-    opacity: 0.55;
-  }
-  90%  {
-    transform: translate(calc(var(--dx) * 0.92), calc(var(--dy) * 0.92 + 284px)) rotate(calc(var(--dr) * 0.96));
-    opacity: 0.2;
+  80%  {
+    transform: translate(calc(var(--dx) * 0.82), calc(var(--dy) * 0.82 + 224px)) rotate(calc(var(--dr) * 0.88));
+    opacity: 0.42;
   }
   100% {
     transform: translate(var(--dx), calc(var(--dy) + 350px)) rotate(var(--dr));
@@ -252,11 +263,11 @@
   transition: opacity 0.3s ease 0s, transform 0.3s ease 0s, border-color 0.3s ease, background 0.3s ease;
 }
 
-.glass-break.broken .shop-break-btn {
+.glass-break.smashed .shop-break-btn {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
   pointer-events: auto;
-  transition: opacity 0.5s ease 0.5s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s, border-color 0.3s ease, background 0.3s ease;
+  transition: opacity 0.7s ease 1.2s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.2s, border-color 0.3s ease, background 0.3s ease;
 }
 
 .shop-break-btn:hover {

@@ -67,7 +67,7 @@ const SHARDS = [
 
 function App() {
   const [page, setPage] = useState<Page>('home')
-  const [shopHovered, setShopHovered] = useState(false)
+  const [shopClicked, setShopClicked] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const [selectedSize, setSelectedSize] = useState('')
   const [activeFilter, setActiveFilter] = useState('All')
@@ -101,6 +101,7 @@ function App() {
 
   function navigate(p: Page, filter?: string) {
     setPage(p)
+    if (p === 'home') setShopClicked(false)
     if (filter) setActiveFilter(filter)
     setMenuOpen(false)
     window.scrollTo(0, 0)
@@ -188,10 +189,8 @@ function App() {
           <div className="hero-overlay" />
           <div className="shop-container">
             <div
-              className={`glass-break ${shopHovered ? 'broken' : ''}`}
-              onMouseEnter={() => setShopHovered(true)}
-              onMouseLeave={() => setShopHovered(false)}
-              onClick={() => shopHovered ? navigate('shop') : setShopHovered(true)}
+              className={`glass-break ${shopClicked ? 'smashed' : ''}`}
+              onClick={() => !shopClicked && setShopClicked(true)}
             >
               {SHARDS.map((s, i) => (
                 <div
