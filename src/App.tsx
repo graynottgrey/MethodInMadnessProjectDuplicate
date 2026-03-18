@@ -41,6 +41,19 @@ const products: Product[] = [
 
 const filterCategories = ['All', 'Pants', 'Denim', 'Joggers', 'Shorts']
 
+/* ── Glass Shards ── */
+const SHARDS = [
+  { clip: 'polygon(0% 0%, 55% 0%, 32% 38%, 0% 26%)',                                   dx: -220, dy: -200, dr: -45 },
+  { clip: 'polygon(55% 0%, 100% 0%, 100% 28%, 68% 38%)',                                dx:  220, dy: -200, dr:  42 },
+  { clip: 'polygon(55% 0%, 68% 38%, 32% 38%)',                                          dx:    0, dy: -255, dr:   6 },
+  { clip: 'polygon(0% 26%, 32% 38%, 22% 62%, 0% 58%)',                                  dx: -260, dy:    0, dr: -52 },
+  { clip: 'polygon(68% 38%, 100% 28%, 100% 62%, 78% 62%)',                              dx:  265, dy:   15, dr:  50 },
+  { clip: 'polygon(32% 38%, 68% 38%, 78% 62%, 50% 76%, 22% 62%)',                       dx:    0, dy:   18, dr:  -4 },
+  { clip: 'polygon(0% 58%, 22% 62%, 26% 88%, 0% 100%)',                                 dx: -215, dy:  210, dr: -38 },
+  { clip: 'polygon(78% 62%, 100% 62%, 100% 100%, 74% 88%)',                             dx:  215, dy:  205, dr:  42 },
+  { clip: 'polygon(22% 62%, 50% 76%, 78% 62%, 74% 88%, 100% 100%, 0% 100%, 26% 88%)', dx:    0, dy:  240, dr:  -3 },
+]
+
 function App() {
   const [page, setPage] = useState<Page>('home')
   const [shopHovered, setShopHovered] = useState(false)
@@ -168,24 +181,39 @@ function App() {
             onMouseLeave={() => setShopHovered(false)}
             onClick={() => shopHovered ? navigate('shop') : setShopHovered(true)}
           >
-            <div className={`hero-title-reveal ${shopHovered ? 'open' : ''}`}>
-              <div className="htr-word htr-method">
-                <div className="htr-m-wrap">
-                  <img src="/images/mim2.png" alt="" className="htr-m-img" />
+            <div className={`glass-break ${shopHovered ? 'broken' : ''}`}>
+              <svg className="crack-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                <line x1="250" y1="250" x2="0" y2="130" />
+                <line x1="250" y1="250" x2="275" y2="0" />
+                <line x1="250" y1="250" x2="500" y2="140" />
+                <line x1="250" y1="250" x2="0" y2="290" />
+                <line x1="250" y1="250" x2="500" y2="310" />
+                <line x1="250" y1="250" x2="100" y2="500" />
+                <line x1="250" y1="250" x2="250" y2="500" />
+                <line x1="250" y1="250" x2="400" y2="500" />
+              </svg>
+              {SHARDS.map((s, i) => (
+                <div
+                  key={i}
+                  className="shard"
+                  style={{
+                    '--dx': `${s.dx}px`,
+                    '--dy': `${s.dy}px`,
+                    '--dr': `${s.dr}deg`,
+                    '--i': i,
+                    clipPath: s.clip,
+                  } as React.CSSProperties}
+                >
+                  <img src="/images/mim2.png" alt="" className="shard-img" />
                 </div>
-                <span className="htr-suffix">ethod</span>
-              </div>
-              <div className="htr-word htr-in">In</div>
-              <div className="htr-word htr-madness">
-                <div className="htr-m-wrap">
-                  <img src="/images/mim2.png" alt="" className="htr-m-img" />
-                </div>
-                <span className="htr-suffix">adness</span>
-              </div>
+              ))}
+              <button
+                className="shop-break-btn"
+                onClick={(e) => { e.stopPropagation(); navigate('shop') }}
+              >
+                Shop
+              </button>
             </div>
-            <button className="shop-btn" onClick={(e) => { e.stopPropagation(); navigate('shop') }}>
-              <img src="/images/mim2.png" alt="Shop" className={`shop-logo ${shopHovered ? 'logo-hidden' : ''}`} />
-            </button>
           </div>
         </main>
       )}
