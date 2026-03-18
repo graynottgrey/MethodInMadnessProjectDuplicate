@@ -163,7 +163,6 @@ function App() {
           />
           <div className="hero-overlay" />
           <div
-            ref={shopContainerRef}
             className="shop-container"
             onMouseEnter={() => setShopHovered(true)}
             onMouseLeave={() => setShopHovered(false)}
