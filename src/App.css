@@ -210,13 +210,12 @@
 
 /* M logo — in-flow, naturally aligned with the text */
 .htr-m-img {
-  height: 5rem;
+  height: 10rem;
   width: auto;
   object-fit: contain;
   filter: invert(1);
   flex-shrink: 0;
-  /* shift image down so the visual M base sits on the text baseline */
-  margin-bottom: -0.6rem;
+  margin-bottom: -1.2rem;
 }
 
 /* Words scale from tiny at center → full size at position */
@@ -874,8 +873,8 @@
   }
 
   .htr-m-img {
-    height: 3rem;
-    margin-bottom: -0.4rem;
+    height: 6rem;
+    margin-bottom: -0.8rem;
   }
 
   .htr-method {
