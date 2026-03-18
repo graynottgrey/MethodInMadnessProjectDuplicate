@@ -175,15 +175,15 @@
   height: 840px;
   overflow: visible;
   cursor: pointer;
+  perspective: 1400px;
 }
 
 .shard {
   position: absolute;
   inset: 0;
-  overflow: hidden;
 }
 
-/* Default: cream M visible against dark hero */
+/* Default: cream/off-white M on dark hero */
 .shard-img {
   width: 100%;
   height: 100%;
@@ -193,51 +193,88 @@
   transition: filter 0.05s ease;
 }
 
-/* On smash: white glass square materialises, M becomes dark ink on glass */
+/* Impact flash — white burst at moment of click */
+.glass-flash {
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.glass-flash.active {
+  animation: glassFlash 0.5s ease-out forwards;
+}
+
+@keyframes glassFlash {
+  0%   { opacity: 0; }
+  14%  { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+/* On smash: white glass materialises on each shard, M = dark ink on glass */
 .glass-break.smashed .shard {
   background: rgba(255, 255, 255, 0.97);
-  animation: shardFly 2.4s linear calc(0.1s + var(--i) * 42ms) forwards;
+  animation: shardFly3D 5s linear calc(0.08s + var(--i) * 38ms) forwards;
 }
 
 .glass-break.smashed .shard-img {
-  filter: brightness(0) sepia(0.05);
+  filter: brightness(0) sepia(0.04);
 }
 
 .glass-break.smashed {
   cursor: default;
 }
 
-/* Gravity model: g ≈ 700px accumulated over animation duration
-   0.5 * 700 * t²  →  t=0.07→2px  t=0.20→14px  t=0.40→56px
-                       t=0.60→126px  t=0.80→224px  t=1.00→350px
-   7% = hammer recoil: shards compress toward center before exploding. */
-@keyframes shardFly {
+/* ─── Physics ─────────────────────────────────────────────────────────────
+   X/Y lateral:  decelerates (air drag)
+   Z depth:      accelerates toward viewer — perspective: 1400px makes shards
+                 visually scale up as translateZ increases (flying at you)
+   Gravity drop: 0.5 * 700 * t²
+                 t=0.07 → 2px | t=0.20 → 14px | t=0.40 → 56px
+                 t=0.60 → 126px | t=0.80 → 224px | t=1.00 → 350px
+   7% recoil:    shards briefly push back (hammer compression wave)
+   Rotation:     rx / ry / dr — full 3-axis tumble                        */
+@keyframes shardFly3D {
   0%   {
-    transform: translate(0px, 0px) rotate(0deg);
+    transform: translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
     opacity: 1;
   }
   7%   {
-    transform: translate(calc(var(--dx) * -0.05), calc(var(--dy) * -0.05 + 2px)) rotate(calc(var(--dr) * -0.02));
+    transform:
+      translate3d(calc(var(--dx) * -0.05), calc(var(--dy) * -0.05 + 2px), calc(var(--tz) * -0.04))
+      rotateX(calc(var(--rx) * -0.02)) rotateY(calc(var(--ry) * -0.02)) rotateZ(calc(var(--dr) * -0.02));
     opacity: 1;
   }
   20%  {
-    transform: translate(calc(var(--dx) * 0.26), calc(var(--dy) * 0.26 + 14px))  rotate(calc(var(--dr) * 0.30));
+    transform:
+      translate3d(calc(var(--dx) * 0.26), calc(var(--dy) * 0.26 + 14px), calc(var(--tz) * 0.34))
+      rotateX(calc(var(--rx) * 0.30)) rotateY(calc(var(--ry) * 0.30)) rotateZ(calc(var(--dr) * 0.30));
     opacity: 1;
   }
   40%  {
-    transform: translate(calc(var(--dx) * 0.48), calc(var(--dy) * 0.48 + 56px))  rotate(calc(var(--dr) * 0.54));
+    transform:
+      translate3d(calc(var(--dx) * 0.48), calc(var(--dy) * 0.48 + 56px), calc(var(--tz) * 0.64))
+      rotateX(calc(var(--rx) * 0.54)) rotateY(calc(var(--ry) * 0.54)) rotateZ(calc(var(--dr) * 0.54));
     opacity: 1;
   }
   60%  {
-    transform: translate(calc(var(--dx) * 0.66), calc(var(--dy) * 0.66 + 126px)) rotate(calc(var(--dr) * 0.72));
+    transform:
+      translate3d(calc(var(--dx) * 0.66), calc(var(--dy) * 0.66 + 126px), calc(var(--tz) * 0.84))
+      rotateX(calc(var(--rx) * 0.72)) rotateY(calc(var(--ry) * 0.72)) rotateZ(calc(var(--dr) * 0.72));
     opacity: 0.88;
   }
   80%  {
-    transform: translate(calc(var(--dx) * 0.82), calc(var(--dy) * 0.82 + 224px)) rotate(calc(var(--dr) * 0.88));
-    opacity: 0.42;
+    transform:
+      translate3d(calc(var(--dx) * 0.82), calc(var(--dy) * 0.82 + 224px), calc(var(--tz) * 0.95))
+      rotateX(calc(var(--rx) * 0.88)) rotateY(calc(var(--ry) * 0.88)) rotateZ(calc(var(--dr) * 0.88));
+    opacity: 0.4;
   }
   100% {
-    transform: translate(var(--dx), calc(var(--dy) + 350px)) rotate(var(--dr));
+    transform:
+      translate3d(var(--dx), calc(var(--dy) + 350px), var(--tz))
+      rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--dr));
     opacity: 0;
   }
 }
@@ -267,7 +304,7 @@
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
   pointer-events: auto;
-  transition: opacity 0.7s ease 1.2s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.2s, border-color 0.3s ease, background 0.3s ease;
+  transition: opacity 0.8s ease 2.2s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 2.2s, border-color 0.3s ease, background 0.3s ease;
 }
 
 .shop-break-btn:hover {

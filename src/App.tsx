@@ -42,27 +42,44 @@ const products: Product[] = [
 const filterCategories = ['All', 'Pants', 'Denim', 'Joggers', 'Shorts']
 
 /* ── Glass Shards ── */
-// dx/dy = initial velocity (px). Gravity adds 350px downward over the animation.
+// dx/dy = lateral velocity. tz = depth toward viewer. rx/ry/dr = spin axes.
+// Gravity adds 350px down over the full animation.
 const SHARDS = [
-  // Top row — launch upward, gravity arcs them back down
-  { clip: 'polygon(0% 0%, 35% 0%, 28% 32%, 0% 24%)',         dx: -340, dy: -220, dr: -400 },
-  { clip: 'polygon(35% 0%, 58% 0%, 52% 32%, 28% 32%)',       dx:  -80, dy: -360, dr:  260 },
-  { clip: 'polygon(58% 0%, 82% 0%, 78% 28%, 52% 32%)',       dx:   90, dy: -340, dr: -230 },
-  { clip: 'polygon(82% 0%, 100% 0%, 100% 22%, 78% 28%)',     dx:  350, dy: -200, dr:  380 },
-  // Second row — mostly sideways, slight upward, gravity pulls them down mid-flight
-  { clip: 'polygon(0% 24%, 28% 32%, 22% 58%, 0% 52%)',       dx: -420, dy:  -50, dr: -450 },
-  { clip: 'polygon(28% 32%, 52% 32%, 48% 58%, 22% 58%)',     dx: -175, dy:  -80, dr:  300 },
-  { clip: 'polygon(52% 32%, 78% 28%, 80% 58%, 48% 58%)',     dx:  185, dy:  -70, dr: -280 },
-  { clip: 'polygon(78% 28%, 100% 22%, 100% 55%, 80% 58%)',   dx:  430, dy:  -35, dr:  420 },
-  // Third row — downward and outward
-  { clip: 'polygon(0% 52%, 22% 58%, 25% 80%, 0% 76%)',       dx: -390, dy:   80, dr: -330 },
-  { clip: 'polygon(22% 58%, 48% 58%, 44% 80%, 25% 80%)',     dx: -130, dy:  110, dr:  270 },
-  { clip: 'polygon(48% 58%, 80% 58%, 76% 80%, 44% 80%)',     dx:  140, dy:  100, dr: -250 },
-  { clip: 'polygon(80% 58%, 100% 55%, 100% 78%, 76% 80%)',   dx:  400, dy:   90, dr:  340 },
-  // Bottom row — launch downward hard, gravity doubles the fall
-  { clip: 'polygon(0% 76%, 25% 80%, 22% 100%, 0% 100%)',     dx: -300, dy:  210, dr: -370 },
-  { clip: 'polygon(25% 80%, 76% 80%, 72% 100%, 22% 100%)',   dx:   10, dy:  280, dr:  200 },
-  { clip: 'polygon(76% 80%, 100% 78%, 100% 100%, 72% 100%)', dx:  310, dy:  205, dr: -350 },
+  // Row 0 — top
+  { clip: 'polygon(0% 0%, 28% 0%, 30% 14%, 0% 16%)',        dx: -320, dy: -200, tz:  280, rx: -280, ry:  180, dr: -420 },
+  { clip: 'polygon(28% 0%, 52% 0%, 55% 18%, 30% 14%)',      dx:  -80, dy: -280, tz:  480, rx:  240, ry: -220, dr:  350 },
+  { clip: 'polygon(52% 0%, 75% 0%, 78% 13%, 55% 18%)',      dx:   90, dy: -260, tz:  500, rx: -220, ry:  240, dr: -330 },
+  { clip: 'polygon(75% 0%, 100% 0%, 100% 17%, 78% 13%)',    dx:  330, dy: -190, tz:  300, rx:  260, ry: -200, dr:  400 },
+  // Row 1
+  { clip: 'polygon(0% 16%, 30% 14%, 26% 35%, 0% 32%)',      dx: -360, dy: -100, tz:  360, rx:  300, ry: -160, dr: -450 },
+  { clip: 'polygon(30% 14%, 55% 18%, 50% 30%, 26% 35%)',    dx: -150, dy: -120, tz:  580, rx: -260, ry:  300, dr:  380 },
+  { clip: 'polygon(55% 18%, 78% 13%, 74% 34%, 50% 30%)',    dx:  160, dy: -110, tz:  600, rx:  240, ry: -280, dr: -360 },
+  { clip: 'polygon(78% 13%, 100% 17%, 100% 31%, 74% 34%)',  dx:  370, dy:  -90, tz:  380, rx: -280, ry:  200, dr:  440 },
+  // Row 2
+  { clip: 'polygon(0% 32%, 26% 35%, 32% 50%, 0% 48%)',      dx: -380, dy:  -30, tz:  400, rx: -320, ry:  180, dr: -480 },
+  { clip: 'polygon(26% 35%, 50% 30%, 54% 46%, 32% 50%)',    dx: -130, dy:  -50, tz:  650, rx:  280, ry: -320, dr:  420 },
+  { clip: 'polygon(50% 30%, 74% 34%, 76% 50%, 54% 46%)',    dx:  140, dy:  -40, tz:  680, rx: -260, ry:  300, dr: -400 },
+  { clip: 'polygon(74% 34%, 100% 31%, 100% 48%, 76% 50%)',  dx:  390, dy:  -20, tz:  420, rx:  300, ry: -190, dr:  460 },
+  // Row 3 — center, most toward viewer
+  { clip: 'polygon(0% 48%, 32% 50%, 28% 65%, 0% 62%)',      dx: -400, dy:   30, tz:  420, rx:  340, ry: -200, dr: -500 },
+  { clip: 'polygon(32% 50%, 54% 46%, 52% 60%, 28% 65%)',    dx: -110, dy:   20, tz:  700, rx: -300, ry:  340, dr:  460 },
+  { clip: 'polygon(54% 46%, 76% 50%, 78% 64%, 52% 60%)',    dx:  120, dy:   25, tz:  720, rx:  280, ry: -320, dr: -440 },
+  { clip: 'polygon(76% 50%, 100% 48%, 100% 62%, 78% 64%)',  dx:  410, dy:   35, tz:  440, rx: -320, ry:  210, dr:  480 },
+  // Row 4
+  { clip: 'polygon(0% 62%, 28% 65%, 30% 78%, 0% 76%)',      dx: -370, dy:  110, tz:  380, rx: -300, ry:  180, dr: -460 },
+  { clip: 'polygon(28% 65%, 52% 60%, 55% 74%, 30% 78%)',    dx: -100, dy:  130, tz:  620, rx:  260, ry: -290, dr:  420 },
+  { clip: 'polygon(52% 60%, 78% 64%, 80% 77%, 55% 74%)',    dx:  110, dy:  120, tz:  640, rx: -240, ry:  270, dr: -400 },
+  { clip: 'polygon(78% 64%, 100% 62%, 100% 76%, 80% 77%)',  dx:  380, dy:  115, tz:  400, rx:  280, ry: -180, dr:  450 },
+  // Row 5
+  { clip: 'polygon(0% 76%, 30% 78%, 26% 90%, 0% 88%)',      dx: -340, dy:  190, tz:  320, rx:  260, ry: -160, dr: -420 },
+  { clip: 'polygon(30% 78%, 55% 74%, 52% 87%, 26% 90%)',    dx:  -90, dy:  200, tz:  540, rx: -240, ry:  260, dr:  380 },
+  { clip: 'polygon(55% 74%, 80% 77%, 76% 91%, 52% 87%)',    dx:   95, dy:  195, tz:  560, rx:  220, ry: -240, dr: -360 },
+  { clip: 'polygon(80% 77%, 100% 76%, 100% 88%, 76% 91%)',  dx:  350, dy:  185, tz:  340, rx: -240, ry:  170, dr:  400 },
+  // Row 6 — bottom
+  { clip: 'polygon(0% 88%, 26% 90%, 28% 100%, 0% 100%)',    dx: -290, dy:  250, tz:  260, rx: -220, ry:  150, dr: -380 },
+  { clip: 'polygon(26% 90%, 52% 87%, 52% 100%, 28% 100%)',  dx:  -70, dy:  270, tz:  480, rx:  200, ry: -220, dr:  340 },
+  { clip: 'polygon(52% 87%, 76% 91%, 75% 100%, 52% 100%)',  dx:   80, dy:  265, tz:  500, rx: -190, ry:  210, dr: -320 },
+  { clip: 'polygon(76% 91%, 100% 88%, 100% 100%, 75% 100%)',dx:  295, dy:  245, tz:  280, rx:  210, ry: -160, dr:  360 },
 ]
 
 function App() {
@@ -192,6 +209,7 @@ function App() {
               className={`glass-break ${shopClicked ? 'smashed' : ''}`}
               onClick={() => !shopClicked && setShopClicked(true)}
             >
+              <div className={`glass-flash ${shopClicked ? 'active' : ''}`} />
               {SHARDS.map((s, i) => (
                 <div
                   key={i}
@@ -199,6 +217,9 @@ function App() {
                   style={{
                     '--dx': `${s.dx}px`,
                     '--dy': `${s.dy}px`,
+                    '--tz': `${s.tz}px`,
+                    '--rx': `${s.rx}deg`,
+                    '--ry': `${s.ry}deg`,
                     '--dr': `${s.dr}deg`,
                     '--i': i,
                     clipPath: s.clip,
