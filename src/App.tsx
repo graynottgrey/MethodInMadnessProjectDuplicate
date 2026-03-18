@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 /* ── Types ── */
@@ -50,42 +50,6 @@ function App() {
   const [cart, setCart] = useState<CartItem[]>([])
   const [cartOpen, setCartOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [splitTopTransform, setSplitTopTransform] = useState('')
-  const [splitBottomTransform, setSplitBottomTransform] = useState('')
-  const shopContainerRef = useRef<HTMLDivElement>(null)
-  const heroRevealRef = useRef<HTMLDivElement>(null)
-  const methodMRef = useRef<HTMLImageElement>(null)
-  const madnessMRef = useRef<HTMLImageElement>(null)
-
-  useEffect(() => {
-    const measure = () => {
-      const reveal = heroRevealRef.current
-      const container = shopContainerRef.current
-      const topM = methodMRef.current
-      const botM = madnessMRef.current
-      if (!reveal || !container || !topM || !botM) return
-      reveal.classList.add('measuring')
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        const cRect = container.getBoundingClientRect()
-        const cx = cRect.left + cRect.width / 2
-        const cy = cRect.top + cRect.height / 2
-        const tRect = topM.getBoundingClientRect()
-        const bRect = botM.getBoundingClientRect()
-        const sc = tRect.height / 500
-        // Center of each M spacer
-        const tox = (tRect.left + tRect.width / 2) - cx
-        const toy = (tRect.top + tRect.height / 2) - cy
-        const box = (bRect.left + bRect.width / 2) - cx
-        const boy = (bRect.top + bRect.height / 2) - cy
-        setSplitTopTransform(`translate(calc(-50% + ${tox}px), calc(-50% + ${toy}px)) scale(${sc})`)
-        setSplitBottomTransform(`translate(calc(-50% + ${box}px), calc(-50% + ${boy}px)) scale(${sc})`)
-        reveal.classList.remove('measuring')
-      }))
-    }
-    const timer = setTimeout(measure, 300)
-    window.addEventListener('resize', measure)
-    return () => { clearTimeout(timer); window.removeEventListener('resize', measure) }
-  }, [])
 
   useEffect(() => {
     window.history.replaceState({ page: 'home' }, '')
@@ -205,26 +169,15 @@ function App() {
             onMouseLeave={() => setShopHovered(false)}
             onClick={() => shopHovered ? navigate('shop') : setShopHovered(true)}
           >
-            <div ref={heroRevealRef} className={`hero-title-reveal ${shopHovered ? 'open' : ''}`}>
-              {/* Two M copies that split from the logo — positioned via JS measurement */}
-              <img
-                src="/images/mim2.png" alt=""
-                className={`split-m split-m-top ${shopHovered ? 'open' : ''}`}
-                style={shopHovered && splitTopTransform ? { transform: splitTopTransform } : undefined}
-              />
-              <img
-                src="/images/mim2.png" alt=""
-                className={`split-m split-m-bottom ${shopHovered ? 'open' : ''}`}
-                style={shopHovered && splitBottomTransform ? { transform: splitBottomTransform } : undefined}
-              />
+            <div className={`hero-title-reveal ${shopHovered ? 'open' : ''}`}>
               <div className="htr-word htr-method">
-                <img ref={methodMRef} src="/images/mim2.png" alt="" className="htr-m-img" />
-                <span className="htr-suffix-clip"><span className="htr-suffix">ethod</span></span>
+                <img src="/images/mim2.png" alt="" className="htr-m-img" />
+                <span className="htr-suffix">ethod</span>
               </div>
               <div className="htr-word htr-in">In</div>
               <div className="htr-word htr-madness">
-                <img ref={madnessMRef} src="/images/mim2.png" alt="" className="htr-m-img" />
-                <span className="htr-suffix-clip"><span className="htr-suffix">adness</span></span>
+                <img src="/images/mim2.png" alt="" className="htr-m-img" />
+                <span className="htr-suffix">adness</span>
               </div>
             </div>
             <button className="shop-btn" onClick={(e) => { e.stopPropagation(); navigate('shop') }}>
