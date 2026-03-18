@@ -42,26 +42,27 @@ const products: Product[] = [
 const filterCategories = ['All', 'Pants', 'Denim', 'Joggers', 'Shorts']
 
 /* ── Glass Shards ── */
+// dx/dy = initial velocity (px). Gravity adds 350px downward over the animation.
 const SHARDS = [
-  // Top row
-  { clip: 'polygon(0% 0%, 35% 0%, 28% 32%, 0% 24%)',           dx: -520, dy: -380, dr: -55 },
-  { clip: 'polygon(35% 0%, 58% 0%, 52% 32%, 28% 32%)',         dx:  -60, dy: -480, dr:  15 },
-  { clip: 'polygon(58% 0%, 82% 0%, 78% 28%, 52% 32%)',         dx:   75, dy: -460, dr: -18 },
-  { clip: 'polygon(82% 0%, 100% 0%, 100% 22%, 78% 28%)',       dx:  520, dy: -370, dr:  52 },
-  // Second row
-  { clip: 'polygon(0% 24%, 28% 32%, 22% 58%, 0% 52%)',         dx: -540, dy:    5, dr: -65 },
-  { clip: 'polygon(28% 32%, 52% 32%, 48% 58%, 22% 58%)',       dx: -200, dy:  -50, dr:  25 },
-  { clip: 'polygon(52% 32%, 78% 28%, 80% 58%, 48% 58%)',       dx:  210, dy:  -40, dr: -22 },
-  { clip: 'polygon(78% 28%, 100% 22%, 100% 55%, 80% 58%)',     dx:  555, dy:   15, dr:  60 },
-  // Third row
-  { clip: 'polygon(0% 52%, 22% 58%, 25% 80%, 0% 76%)',         dx: -530, dy:  250, dr: -50 },
-  { clip: 'polygon(22% 58%, 48% 58%, 44% 80%, 25% 80%)',       dx: -180, dy:  340, dr:  28 },
-  { clip: 'polygon(48% 58%, 80% 58%, 76% 80%, 44% 80%)',       dx:  190, dy:  320, dr: -25 },
-  { clip: 'polygon(80% 58%, 100% 55%, 100% 78%, 76% 80%)',     dx:  545, dy:  260, dr:  55 },
-  // Bottom row
-  { clip: 'polygon(0% 76%, 25% 80%, 22% 100%, 0% 100%)',       dx: -510, dy:  430, dr: -45 },
-  { clip: 'polygon(25% 80%, 76% 80%, 72% 100%, 22% 100%)',     dx:    0, dy:  510, dr:   8 },
-  { clip: 'polygon(76% 80%, 100% 78%, 100% 100%, 72% 100%)',   dx:  505, dy:  420, dr:  48 },
+  // Top row — launch upward, gravity arcs them back down
+  { clip: 'polygon(0% 0%, 35% 0%, 28% 32%, 0% 24%)',         dx: -340, dy: -220, dr: -400 },
+  { clip: 'polygon(35% 0%, 58% 0%, 52% 32%, 28% 32%)',       dx:  -80, dy: -360, dr:  260 },
+  { clip: 'polygon(58% 0%, 82% 0%, 78% 28%, 52% 32%)',       dx:   90, dy: -340, dr: -230 },
+  { clip: 'polygon(82% 0%, 100% 0%, 100% 22%, 78% 28%)',     dx:  350, dy: -200, dr:  380 },
+  // Second row — mostly sideways, slight upward, gravity pulls them down mid-flight
+  { clip: 'polygon(0% 24%, 28% 32%, 22% 58%, 0% 52%)',       dx: -420, dy:  -50, dr: -450 },
+  { clip: 'polygon(28% 32%, 52% 32%, 48% 58%, 22% 58%)',     dx: -175, dy:  -80, dr:  300 },
+  { clip: 'polygon(52% 32%, 78% 28%, 80% 58%, 48% 58%)',     dx:  185, dy:  -70, dr: -280 },
+  { clip: 'polygon(78% 28%, 100% 22%, 100% 55%, 80% 58%)',   dx:  430, dy:  -35, dr:  420 },
+  // Third row — downward and outward
+  { clip: 'polygon(0% 52%, 22% 58%, 25% 80%, 0% 76%)',       dx: -390, dy:   80, dr: -330 },
+  { clip: 'polygon(22% 58%, 48% 58%, 44% 80%, 25% 80%)',     dx: -130, dy:  110, dr:  270 },
+  { clip: 'polygon(48% 58%, 80% 58%, 76% 80%, 44% 80%)',     dx:  140, dy:  100, dr: -250 },
+  { clip: 'polygon(80% 58%, 100% 55%, 100% 78%, 76% 80%)',   dx:  400, dy:   90, dr:  340 },
+  // Bottom row — launch downward hard, gravity doubles the fall
+  { clip: 'polygon(0% 76%, 25% 80%, 22% 100%, 0% 100%)',     dx: -300, dy:  210, dr: -370 },
+  { clip: 'polygon(25% 80%, 76% 80%, 72% 100%, 22% 100%)',   dx:   10, dy:  280, dr:  200 },
+  { clip: 'polygon(76% 80%, 100% 78%, 100% 100%, 72% 100%)', dx:  310, dy:  205, dr: -350 },
 ]
 
 function App() {
