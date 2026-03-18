@@ -170,12 +170,16 @@ function App() {
           >
             <div className={`hero-title-reveal ${shopHovered ? 'open' : ''}`}>
               <div className="htr-word htr-method">
-                <img src="/images/mim2.png" alt="" className="htr-m-img" />
+                <div className="htr-m-wrap">
+                  <img src="/images/mim2.png" alt="" className="htr-m-img" />
+                </div>
                 <span className="htr-suffix">ethod</span>
               </div>
               <div className="htr-word htr-in">In</div>
               <div className="htr-word htr-madness">
-                <img src="/images/mim2.png" alt="" className="htr-m-img" />
+                <div className="htr-m-wrap">
+                  <img src="/images/mim2.png" alt="" className="htr-m-img" />
+                </div>
                 <span className="htr-suffix">adness</span>
               </div>
             </div>

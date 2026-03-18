@@ -208,21 +208,31 @@
   z-index: 2;
 }
 
-/* M logo — in-flow, naturally aligned with the text */
+/* Fixed-size wrapper — layout never shifts when M size changes */
+.htr-m-wrap {
+  position: relative;
+  width: 3.5rem;
+  height: 3.6rem;
+  flex-shrink: 0;
+}
+
+/* M grows upward from bottom — change height freely without breaking layout */
 .htr-m-img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
   height: 5rem;
   width: auto;
   object-fit: contain;
+  object-position: bottom left;
   filter: invert(1);
-  flex-shrink: 0;
-  margin-bottom: -0.6rem;
 }
 
 /* Words scale from tiny at center → full size at position */
 .htr-word {
   display: flex;
   align-items: flex-end;
-  font-family: 'UnifrakturMaguntia', cursive;
+  font-family: 'Allura', cursive;
   font-size: 3.6rem;
   font-weight: 400;
   line-height: 1;
@@ -872,9 +882,13 @@
     font-size: 1.8rem;
   }
 
+  .htr-m-wrap {
+    width: 2.5rem;
+    height: 1.8rem;
+  }
+
   .htr-m-img {
     height: 3rem;
-    margin-bottom: -0.4rem;
   }
 
   .htr-method {
