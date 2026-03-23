@@ -41,45 +41,50 @@ const products: Product[] = [
 
 const filterCategories = ['All', 'Pants', 'Denim', 'Joggers', 'Shorts']
 
-/* ── Glass Shards ── */
-// dx/dy = lateral velocity. tz = depth toward viewer. rx/ry/dr = spin axes.
-// Gravity adds 350px down over the full animation.
+/* ── Glass Shards ──────────────────────────────────────────────────────────
+   Replicates the spider-web fracture pattern from the reference images:
+   single impact at (45%, 42%), 12 radial cracks to the boundary, inner ring
+   at 30% radial distance.
+
+   Outer radial endpoints (boundary):
+     R0(350°)=(38,0)  R1(20°)=(60,0)   R2(55°)=(100,3)  R3(90°)=(100,42)
+     R4(115°)=(100,68) R5(145°)=(86,100) R6(175°)=(50,100) R7(205°)=(18,100)
+     R8(240°)=(0,68)  R9(270°)=(0,42)  R10(305°)=(0,11)  R11(330°)=(21,0)
+
+   Inner ring (30% along each radial):
+     m0=(43,29) m1=(50,29) m2=(62,30) m3=(62,42) m4=(62,50) m5=(57,59)
+     m6=(47,59) m7=(37,59) m8=(32,50) m9=(32,42) m10=(32,33) m11=(38,29)
+
+   Ring 0: 12 tiny triangles C→mi→mi+1  (blast toward viewer, high tz, fast spin)
+   Ring 1: 12 outer wedges  mi→mi+1→boundary  (lateral + gravity, large shards)
+─────────────────────────────────────────────────────────────────────────── */
 const SHARDS = [
-  // Row 0 — top
-  { clip: 'polygon(0% 0%, 28% 0%, 30% 14%, 0% 16%)',        dx: -320, dy: -200, tz:  280, rx: -280, ry:  180, dr: -420 },
-  { clip: 'polygon(28% 0%, 52% 0%, 55% 18%, 30% 14%)',      dx:  -80, dy: -280, tz:  480, rx:  240, ry: -220, dr:  350 },
-  { clip: 'polygon(52% 0%, 75% 0%, 78% 13%, 55% 18%)',      dx:   90, dy: -260, tz:  500, rx: -220, ry:  240, dr: -330 },
-  { clip: 'polygon(75% 0%, 100% 0%, 100% 17%, 78% 13%)',    dx:  330, dy: -190, tz:  300, rx:  260, ry: -200, dr:  400 },
-  // Row 1
-  { clip: 'polygon(0% 16%, 30% 14%, 26% 35%, 0% 32%)',      dx: -360, dy: -100, tz:  360, rx:  300, ry: -160, dr: -450 },
-  { clip: 'polygon(30% 14%, 55% 18%, 50% 30%, 26% 35%)',    dx: -150, dy: -120, tz:  580, rx: -260, ry:  300, dr:  380 },
-  { clip: 'polygon(55% 18%, 78% 13%, 74% 34%, 50% 30%)',    dx:  160, dy: -110, tz:  600, rx:  240, ry: -280, dr: -360 },
-  { clip: 'polygon(78% 13%, 100% 17%, 100% 31%, 74% 34%)',  dx:  370, dy:  -90, tz:  380, rx: -280, ry:  200, dr:  440 },
-  // Row 2
-  { clip: 'polygon(0% 32%, 26% 35%, 32% 50%, 0% 48%)',      dx: -380, dy:  -30, tz:  400, rx: -320, ry:  180, dr: -480 },
-  { clip: 'polygon(26% 35%, 50% 30%, 54% 46%, 32% 50%)',    dx: -130, dy:  -50, tz:  650, rx:  280, ry: -320, dr:  420 },
-  { clip: 'polygon(50% 30%, 74% 34%, 76% 50%, 54% 46%)',    dx:  140, dy:  -40, tz:  680, rx: -260, ry:  300, dr: -400 },
-  { clip: 'polygon(74% 34%, 100% 31%, 100% 48%, 76% 50%)',  dx:  390, dy:  -20, tz:  420, rx:  300, ry: -190, dr:  460 },
-  // Row 3 — center, most toward viewer
-  { clip: 'polygon(0% 48%, 32% 50%, 28% 65%, 0% 62%)',      dx: -400, dy:   30, tz:  420, rx:  340, ry: -200, dr: -500 },
-  { clip: 'polygon(32% 50%, 54% 46%, 52% 60%, 28% 65%)',    dx: -110, dy:   20, tz:  700, rx: -300, ry:  340, dr:  460 },
-  { clip: 'polygon(54% 46%, 76% 50%, 78% 64%, 52% 60%)',    dx:  120, dy:   25, tz:  720, rx:  280, ry: -320, dr: -440 },
-  { clip: 'polygon(76% 50%, 100% 48%, 100% 62%, 78% 64%)',  dx:  410, dy:   35, tz:  440, rx: -320, ry:  210, dr:  480 },
-  // Row 4
-  { clip: 'polygon(0% 62%, 28% 65%, 30% 78%, 0% 76%)',      dx: -370, dy:  110, tz:  380, rx: -300, ry:  180, dr: -460 },
-  { clip: 'polygon(28% 65%, 52% 60%, 55% 74%, 30% 78%)',    dx: -100, dy:  130, tz:  620, rx:  260, ry: -290, dr:  420 },
-  { clip: 'polygon(52% 60%, 78% 64%, 80% 77%, 55% 74%)',    dx:  110, dy:  120, tz:  640, rx: -240, ry:  270, dr: -400 },
-  { clip: 'polygon(78% 64%, 100% 62%, 100% 76%, 80% 77%)',  dx:  380, dy:  115, tz:  400, rx:  280, ry: -180, dr:  450 },
-  // Row 5
-  { clip: 'polygon(0% 76%, 30% 78%, 26% 90%, 0% 88%)',      dx: -340, dy:  190, tz:  320, rx:  260, ry: -160, dr: -420 },
-  { clip: 'polygon(30% 78%, 55% 74%, 52% 87%, 26% 90%)',    dx:  -90, dy:  200, tz:  540, rx: -240, ry:  260, dr:  380 },
-  { clip: 'polygon(55% 74%, 80% 77%, 76% 91%, 52% 87%)',    dx:   95, dy:  195, tz:  560, rx:  220, ry: -240, dr: -360 },
-  { clip: 'polygon(80% 77%, 100% 76%, 100% 88%, 76% 91%)',  dx:  350, dy:  185, tz:  340, rx: -240, ry:  170, dr:  400 },
-  // Row 6 — bottom
-  { clip: 'polygon(0% 88%, 26% 90%, 28% 100%, 0% 100%)',    dx: -290, dy:  250, tz:  260, rx: -220, ry:  150, dr: -380 },
-  { clip: 'polygon(26% 90%, 52% 87%, 52% 100%, 28% 100%)',  dx:  -70, dy:  270, tz:  480, rx:  200, ry: -220, dr:  340 },
-  { clip: 'polygon(52% 87%, 76% 91%, 75% 100%, 52% 100%)',  dx:   80, dy:  265, tz:  500, rx: -190, ry:  210, dr: -320 },
-  { clip: 'polygon(76% 91%, 100% 88%, 100% 100%, 75% 100%)',dx:  295, dy:  245, tz:  280, rx:  210, ry: -160, dr:  360 },
+  // ── Ring 0: 12 tiny radial triangles from impact center ──────────────────
+  { clip: 'polygon(45% 42%, 38% 29%, 43% 29%)', dx:  -80, dy: -240, tz: 780, rx: -480, ry:  360, dr: -560 },
+  { clip: 'polygon(45% 42%, 43% 29%, 50% 29%)', dx:   20, dy: -260, tz: 800, rx:  460, ry: -380, dr:  540 },
+  { clip: 'polygon(45% 42%, 50% 29%, 62% 30%)', dx:  140, dy: -220, tz: 780, rx: -440, ry:  400, dr: -520 },
+  { clip: 'polygon(45% 42%, 62% 30%, 62% 42%)', dx:  240, dy:  -80, tz: 760, rx:  420, ry: -420, dr:  500 },
+  { clip: 'polygon(45% 42%, 62% 42%, 62% 50%)', dx:  240, dy:   60, tz: 740, rx: -400, ry:  440, dr: -480 },
+  { clip: 'polygon(45% 42%, 62% 50%, 57% 59%)', dx:  180, dy:  180, tz: 720, rx:  380, ry: -460, dr:  460 },
+  { clip: 'polygon(45% 42%, 57% 59%, 47% 59%)', dx:   80, dy:  240, tz: 700, rx: -360, ry:  480, dr: -440 },
+  { clip: 'polygon(45% 42%, 47% 59%, 37% 59%)', dx:  -40, dy:  240, tz: 700, rx:  340, ry: -500, dr:  420 },
+  { clip: 'polygon(45% 42%, 37% 59%, 32% 50%)', dx: -140, dy:  180, tz: 720, rx: -320, ry:  520, dr: -400 },
+  { clip: 'polygon(45% 42%, 32% 50%, 32% 42%)', dx: -180, dy:   60, tz: 740, rx:  300, ry: -540, dr:  380 },
+  { clip: 'polygon(45% 42%, 32% 42%, 32% 33%)', dx: -180, dy:  -60, tz: 760, rx: -280, ry:  560, dr: -360 },
+  { clip: 'polygon(45% 42%, 32% 33%, 38% 29%)', dx: -130, dy: -180, tz: 780, rx:  260, ry: -580, dr:  340 },
+  // ── Ring 1: 12 large outer wedges from inner ring to boundary ────────────
+  { clip: 'polygon(32% 33%, 38% 29%, 21% 0%, 0% 0%, 0% 11%)',      dx: -280, dy: -200, tz: 280, rx: -200, ry:  180, dr: -260 },
+  { clip: 'polygon(38% 29%, 43% 29%, 38% 0%, 21% 0%)',             dx: -150, dy: -280, tz: 300, rx:  180, ry: -200, dr:  240 },
+  { clip: 'polygon(43% 29%, 50% 29%, 60% 0%, 38% 0%)',             dx:   10, dy: -300, tz: 320, rx: -160, ry:  220, dr: -220 },
+  { clip: 'polygon(50% 29%, 62% 30%, 100% 3%, 100% 0%, 60% 0%)',   dx:  260, dy: -240, tz: 280, rx:  140, ry: -240, dr:  200 },
+  { clip: 'polygon(62% 30%, 62% 42%, 100% 42%, 100% 3%)',          dx:  400, dy: -100, tz: 260, rx: -120, ry:  260, dr: -180 },
+  { clip: 'polygon(62% 42%, 62% 50%, 100% 68%, 100% 42%)',         dx:  400, dy:  100, tz: 240, rx:  100, ry: -280, dr:  160 },
+  { clip: 'polygon(62% 50%, 57% 59%, 86% 100%, 100% 100%, 100% 68%)', dx: 300, dy: 240, tz: 220, rx:  -80, ry:  300, dr: -140 },
+  { clip: 'polygon(57% 59%, 47% 59%, 50% 100%, 86% 100%)',         dx:  160, dy:  300, tz: 200, rx:   60, ry: -320, dr:  120 },
+  { clip: 'polygon(47% 59%, 37% 59%, 18% 100%, 50% 100%)',         dx: -100, dy:  300, tz: 200, rx:  -40, ry:  340, dr: -100 },
+  { clip: 'polygon(37% 59%, 32% 50%, 0% 68%, 0% 100%, 18% 100%)', dx: -280, dy:  260, tz: 220, rx:   20, ry: -360, dr:   80 },
+  { clip: 'polygon(32% 50%, 32% 42%, 0% 42%, 0% 68%)',            dx: -400, dy:  120, tz: 240, rx: -300, ry:  380, dr: -220 },
+  { clip: 'polygon(32% 42%, 32% 33%, 0% 11%, 0% 42%)',            dx: -400, dy: -120, tz: 260, rx:  280, ry: -400, dr:  200 },
 ]
 
 function App() {
